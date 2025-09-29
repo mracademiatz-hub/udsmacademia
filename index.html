@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>UDSM Academia</title>
+
+  <!-- Bootstrap & FontAwesome -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: #000;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100vh;
+    }
+    a { text-decoration: none; }
+
+    /* HOME MENU */
+    .menu-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px;
+      padding: 10px;
+      background: #fff;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 2px 4px 12px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 800px;
+    }
+    .button {
+      background-color: #333;
+      color: white;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 15px;
+      flex: 1 1 calc(45% - 20px);
+      max-width: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s;
+      text-align: center;
+    }
+    .button:hover { background-color: gold; color: black; }
+    .icon { font-size: 40px; margin-bottom: 10px; }
+    .notes { background-color: #8B0000; }
+    .papers { background-color: #B8860B; }
+    .research { background-color: #FF4500; }
+    .library { background-color: #800000; }
+
+    /* Slider */
+    .slider-container {
+      width: 100%;
+      max-width: 800px;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+      margin-top: 2px;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .slider { display: flex; transition: transform 0.8s ease; }
+    .slide { min-width: 100%; }
+    .slide img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 20px;
+    }
+
+    /* NOTES MENU */
+    .notes-menu {
+      display: none;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      width: 100%;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .notes-menu .menu-container {
+      background-color: rgb(246, 226, 255);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 50px;
+      width: 100%;
+      max-width: 400px;
+      align-items: center;
+    }
+    .menu-button {
+      position: relative;
+      padding: 70px 20px 25px;
+      width: 100%;
+      border: none;
+      border-radius: 20px;
+      font-size: 30px;
+      font-weight: bold;
+      color: white;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.3s;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    .menu-button:hover { background: gold; color: black; }
+    .logo {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+      background: #fff;
+    }
+    .duce { background: linear-gradient(135deg, #007BFF, #0056b3); }
+    .muce { background: linear-gradient(135deg, #28A745, #1e7e34); }
+    .main-campus { background: linear-gradient(135deg, #FF5733, #c70039); }
+
+    /* SEMESTER SELECTION (DUCE, MUCE, MAIN) */
+    .semester-section {
+      display: none;
+      background-color: #111;
+      width: 100%;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+      color: white;
+    }
+    .button-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .glow-btn {
+      font-size: 1.3rem;
+      font-weight: bold;
+      border: none;
+      padding: 15px 25px;
+      color: white;
+      border-radius: 10px;
+      width: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      text-decoration: none;
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+    .glow-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #b266ff, 0 0 30px #b266ff;
+    }
+    .glow-first { background-color: #007bff; }
+    .glow-second { background-color: #28a745; }
+    .indicator {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #111;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      margin-right: 15px;
+      border: 2px solid yellow;
+      animation: red-glow 1.5s infinite alternate;
+      flex-shrink: 0;
+    }
+    @keyframes red-glow {
+      0% { box-shadow: 0 0 5px red; }
+      50% { box-shadow: 0 0 15px red; }
+      100% { box-shadow: 0 0 5px red; }
+    }
+
+    /* Back button */
+    .back-btn {
+      margin-top: 20px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 12px;
+      background: #333;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .back-btn:hover { background: gold; color: black; }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .button { flex: 1 1 100%; max-width: 100%; }
+      .slide img { height: 180px; }
+      .menu-button { font-size: 22px; padding: 50px 15px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HOME CONTENT -->
+<div id="home-section">
+  <div class="menu-container">
+    <a href="#" class="button notes" onclick="openNotesMenu()">
+      <div class="icon">📄</div> LECTURE NOTES
+    </a>
+    <a href="go:PASTPAPERS" class="button papers">
+      <div class="icon">📜✔️</div> PAST PAPERS
+    </a>
+    <a href="go:RESEARCH_WORK" class="button research">
+      <div class="icon">📊⚙️</div> RESEARCH WORK
+    </a>
+    <a href="https://library-menu.netlify.app/" class="button library">
+      <div class="icon">📚</div> LIBRARY
+    </a>
+  </div>
+
+  <!-- Slider -->
+  <div class="slider-container" onmouseover="stopAutoSlide()" onmouseout="startAutoSlide()">
+    <div class="slider" id="slider">
+      <a href="#" class="slide"><img src="images/1.png" alt="Picha 1"></a>
+      <a href="#" class="slide"><img src="images/22.png" alt="Picha 2"></a>
+      <a href="#" class="slide"><img src="images/lib.jpg" alt="Picha 3"></a>
+      <a href="#" class="slide"><img src="images/11.png" alt="Picha 4"></a>
+      <a href="#" class="slide"><img src="images/research.png" alt="Picha 5"></a>
+      <a href="#" class="slide"><img src="images/exam.png" alt="Picha 6"></a>
+      <a href="#" class="slide"><img src="images/images1.jpg" alt="Picha 7"></a>
+      <a href="#" class="slide"><img src="images/Discussion.jpg" alt="Picha 8"></a>
+    </div>
+  </div>
+</div>
+
+<!-- LECTURE NOTES MENU -->
+<div id="notes-section" class="notes-menu">
+  <div class="menu-container">
+    <button class="menu-button duce" onclick="openSemester('duce')">
+      <img src="images/Duce.png" alt="DUCE Logo" class="logo">DUCE
+    </button>
+    <button class="menu-button muce" onclick="openSemester('muce')">
+      <img src="images/Muce.png" alt="MUCE Logo" class="logo">MUCE
+    </button>
+    <button class="menu-button main-campus" onclick="openSemester('main')">
+      <img src="images/Main.png" alt="Main Campus Logo" class="logo">MAIN CAMPUS
+    </button>
+    <button class="back-btn" onclick="goBack()">🔙 Back</button>
+  </div>
+</div>
+
+<!-- DUCE SEMESTER SECTION -->
+<div id="duce-section" class="semester-section">
+  <div class="button-container">
+    <a href="https://duce-subject-list-1sem.netlify.app/" class="glow-btn glow-first"><div class="indicator">1</div>First Semester</a>
+    <a href="https://alert-contents-unavailable.netlify.app/" class="glow-btn glow-second"><div class="indicator">2</div>Second Semester</a>
+  </div>
+  <button class="back-btn" onclick="backToNotes()">🔙 Back</button>
+</div>
+
+<!-- MUCE SEMESTER SECTION -->
+<div id="muce-section" class="semester-section">
+  <div class="button-container">
+    <a href="https://muce-subject-list-1sem.netlify.app/" class="glow-btn glow-first"><div class="indicator">1</div>First Semester</a>
+    <a href="https://alert-contents-unavailable.netlify.app/" class="glow-btn glow-second"><div class="indicator">2</div>Second Semester</a>
+  </div>
+  <button class="back-btn" onclick="backToNotes()">🔙 Back</button>
+</div>
+
+<!-- MAIN CAMPUS SEMESTER SECTION -->
+<div id="main-section" class="semester-section">
+  <div class="button-container">
+    <a href="https://maincampus-subject-list-1sem.netlify.app/" class="glow-btn glow-first">
+      <div class="indicator">1</div>First Semester 
+    </a>
+    <a href="https://first-year-subject-2sem-main-campus.netlify.app/" class="glow-btn glow-second">
+      <div class="indicator">2</div>Second Semester 
+    </a>
+  </div>
+  <button class="back-btn" onclick="backToNotes()">🔙 Back</button>
+</div>
+
+<script>
+  // Slider
+  let currentIndex = 0;
+  const slider = document.getElementById('slider');
+  const totalSlides = slider.children.length;
+  function moveSlide(index) { slider.style.transform = `translateX(-${index * 100}%)`; }
+  function autoSlide() { currentIndex = (currentIndex + 1) % totalSlides; moveSlide(currentIndex); }
+  let slideInterval = setInterval(autoSlide, 3000);
+  function stopAutoSlide() { clearInterval(slideInterval); }
+  function startAutoSlide() { slideInterval = setInterval(autoSlide, 3000); }
+
+  // Navigation
+  function openNotesMenu() {
+    document.getElementById("home-section").style.display = "none";
+    document.getElementById("notes-section").style.display = "flex";
+  }
+  function goBack() {
+    document.getElementById("notes-section").style.display = "none";
+    document.getElementById("home-section").style.display = "block";
+  }
+  function openSemester(campus) {
+    document.getElementById("notes-section").style.display = "none";
+    document.getElementById(campus + "-section").style.display = "flex";
+  }
+  function backToNotes() {
+    document.querySelectorAll(".semester-section").forEach(sec => sec.style.display = "none");
+    document.getElementById("notes-section").style.display = "flex";
+  }
+</script>
+</body>
+</html>
